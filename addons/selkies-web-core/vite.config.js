@@ -8,6 +8,12 @@ export default defineConfig({
   server: {
     host: '0.0.0.0',
     allowedHosts: true,
+    proxy: {
+      '/websockets': {
+        target: 'ws://localhost:8081',
+        ws: true,
+      },
+    },
   },
   plugins: [
     envCompatible(),
